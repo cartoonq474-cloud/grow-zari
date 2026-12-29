@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Namina Digital Studio Palette — Midnight Navy, Cobalt, Mint Emerald & Ice-Mint */
+  --color-navy-deep: #011536;
+  --color-navy: #021639;
+  --color-navy-pill: #011842;
+  --color-navy-heading: #062654;
+  --color-navy-solid: #052b61;
+  --color-marine: #09326b;
+  --color-cobalt: #145cc2;
+  --color-cobalt-dark: #0b3f8c;
+  --color-sky-accent: #7cc4ff;
+
+  --color-mint: #54ce95;
+  --color-mint-bright: #5ad59d;
+  --color-mint-deep: #49c38a;
+  --color-mint-soft: #e5f7ee;
+  --color-mint-ink: #0e6e4e;
+  --color-mint-cta-ink: #042433;
+
+  --color-ice-bg: #f4faf8;
+  --color-ice-blue: #f3f7fb;
+  --color-ice-tint: #ebf3fc;
+  --color-ice-border: #dce7f0;
+  --color-white: #ffffff;
+
+  --color-slate-body: #475569;
+  --color-slate-muted: #5a6b82;
+  --color-on-dark-body: #c5d5ea;
+  --color-on-dark-muted: #9daccd;
+
+  /* Typography — Bricolage Grotesque (Display) + Inter (Body) */
+  --font-sans: var(--font-inter), "Inter", "Arial", "Nirmala UI", sans-serif;
+  --font-body: var(--font-inter), "Inter", "Arial", "Nirmala UI", sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", "Arial", "Nirmala UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: #ffffff;
+    color: #475569;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-optical-sizing: auto;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #475569;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body);
+  }
+
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: #54ce95;
+    color: #021639;
+  }
+
+  :focus-visible {
+    outline: 2px solid #145cc2;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-meta {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container */
+.gz-container {
+  width: 100%;
+  max-width: 1220px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #54ce95;
+  color: #042433;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Native details marker cleanup */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Signature Namina Fluted Vertical-Ribbed Midnight-Navy Surface */
+.namina-fluted-bg {
+  background-color: #021639;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 50% 108%, rgba(16, 94, 196, 0.42), transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(1, 18, 48, 0.92) 0px,
+      rgba(2, 26, 66, 0.55) 18px,
+      rgba(13, 56, 115, 0.62) 48px,
+      rgba(2, 26, 66, 0.55) 68px,
+      rgba(1, 18, 48, 0.92) 84px
+    );
+}
+
+/* Featured Dark Cobalt Card Gradient */
+.namina-cobalt-card {
+  background: linear-gradient(155deg, #042457 0%, #0a418f 100%);
+}
+
+/* Airy Ice-Mint & Pale Sky Light Wash */
+.namina-light-wash {
+  background-color: #f4faf8;
+  background-image:
+    radial-gradient(circle at 8% 14%, rgba(155, 224, 198, 0.28), transparent 40%),
+    radial-gradient(circle at 92% 86%, rgba(186, 218, 248, 0.28), transparent 42%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.92), transparent 72%);
+}
+
+/* Primary Mint Pill CTA with embedded white arrow circle */
+.namina-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: linear-gradient(95deg, #5ad59d 0%, #49c38a 100%);
+  color: #042433;
+  border-radius: 9999px;
+  padding: 0.5rem 0.5rem 0.5rem 1.35rem;
+  font-size: 0.925rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.namina-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.namina-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #05295e;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.namina-btn-primary:hover .namina-btn-arrow {
+  transform: translateX(2px);
+}
+
+/* Secondary Translucent Navy Pill (on dark surfaces) */
+.namina-btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(20, 62, 124, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(132, 178, 244, 0.36);
+  border-radius: 9999px;
+  padding: 0.78rem 1.5rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.namina-btn-secondary-dark:hover {
+  background-color: rgba(28, 78, 152, 0.85);
+  border-color: rgba(162, 202, 255, 0.6);
+}
+
+/* Secondary Crisp White Pill (on light surfaces) */
+.namina-btn-secondary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #062654;
+  border: 1px solid #dce7f0;
+  border-radius: 9999px;
+  padding: 0.75rem 1.45rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.namina-btn-secondary-light:hover {
+  background-color: #ebf3fc;
+  border-color: #145cc2;
+}
+
+/* Credibility stat icon entrance accent */
+@keyframes gz-stat-pop {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gz-stat-pop {
+  animation: gz-stat-pop 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gz-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.gz-type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 2px;
+  margin-right: -4px;
+  vertical-align: -0.1em;
+  border-radius: 1px;
+  background-color: #145cc2;
+  animation: gz-caret-blink 650ms steps(1, end) infinite;
+}
+
+/* Subtle hero scroll cue bounce */
+@keyframes gz-scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.gz-scroll-nudge {
+  animation: gz-scroll-nudge 2.2s ease-in-out infinite;
+}
+
+/* Infinite horizontal client logo marquee */
+@keyframes gz-logo-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gz-logo-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.gz-marquee:hover .gz-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Dialog backdrop styling */
+dialog::backdrop {
+  background: rgba(2, 22, 57, 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gz-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .gz-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0 !important;
+  }
+
+  .gz-marquee-duplicate {
+    display: none !important;
+  }
+}
