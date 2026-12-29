@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import {
+  assetPath,
   siteConfig,
   IT_SERVICE_NAV,
   MARKETING_SERVICE_NAV,
@@ -42,7 +43,7 @@ export function SiteFooter() {
                 aria-label="Grow Zari home"
               >
                 <img
-                  src="/assets/growzari-logo-footer.png"
+                  src={assetPath("/assets/growzari-logo-footer.png")}
                   alt="Grow Zari"
                   width={1024}
                   height={188}

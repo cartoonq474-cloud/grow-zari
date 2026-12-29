@@ -2,6 +2,16 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://growzari.com"
 ).replace(/\/$/, "");
 
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(
+  /\/$/,
+  ""
+);
+
+export function assetPath(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 export const siteConfig = {
   name: "Grow Zari",
   legalName: "Grow Zari",
@@ -34,12 +44,12 @@ export const siteConfig = {
     title: "Semantic SEO, AI Search & Growth Systems Strategist",
     experienceStart: 2022,
     consultancyUrl: "https://www.seoexpertkathmandu.com/",
-    portrait: "/assets/bishal-founder.webp",
-    aboutPhoto: "/assets/bishal-about.webp",
-    speakingPhoto: "/assets/bishal-speaking.webp",
-    conferencePhoto: "/assets/bishal-conference.webp",
-    closeUpPhoto: "/assets/bishal-why-close-up.webp",
-    closingPhoto: "/assets/bishal-closing.webp",
+    portrait: assetPath("/assets/bishal-founder.webp"),
+    aboutPhoto: assetPath("/assets/bishal-about.webp"),
+    speakingPhoto: assetPath("/assets/bishal-speaking.webp"),
+    conferencePhoto: assetPath("/assets/bishal-conference.webp"),
+    closeUpPhoto: assetPath("/assets/bishal-why-close-up.webp"),
+    closingPhoto: assetPath("/assets/bishal-closing.webp"),
   },
   markets: [
     "Nepal",

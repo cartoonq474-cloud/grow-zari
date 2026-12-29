@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/site-config";
+
 export interface EvidenceCapture {
   src: string;
   alt: string;
@@ -32,43 +34,43 @@ export interface CaseStudyItem {
 export const CLIENT_LOGOS = [
   {
     name: "Nepal Intrepid Treks",
-    src: "/assets/clients/nepal-intrepid-treks.webp",
+    src: assetPath("/assets/clients/nepal-intrepid-treks.webp"),
   },
   {
     name: "Heaven Himalaya",
-    src: "/assets/clients/heaven-himalaya.webp",
+    src: assetPath("/assets/clients/heaven-himalaya.webp"),
   },
   {
     name: "Namaste Hiking Trek",
-    src: "/assets/clients/namaste-hiking-trek.webp",
+    src: assetPath("/assets/clients/namaste-hiking-trek.webp"),
   },
   {
     name: "Y for Yak",
-    src: "/assets/clients/y-for-yak.webp",
+    src: assetPath("/assets/clients/y-for-yak.webp"),
   },
   {
     name: "Native Nepal",
-    src: "/assets/clients/native-nepal.webp",
+    src: assetPath("/assets/clients/native-nepal.webp"),
   },
   {
     name: "Adventure Bound",
-    src: "/assets/clients/adventure-bound.webp",
+    src: assetPath("/assets/clients/adventure-bound.webp"),
   },
   {
     name: "Nepal Unique Treks",
-    src: "/assets/clients/nepal-unique-treks.png",
+    src: assetPath("/assets/clients/nepal-unique-treks.png"),
   },
   {
     name: "Igloo Himalaya Treks",
-    src: "/assets/clients/igloo-himalaya-treks.webp",
+    src: assetPath("/assets/clients/igloo-himalaya-treks.webp"),
   },
   {
     name: "Khopra Ridge Trek",
-    src: "/assets/clients/khopra-ridge-trek.webp",
+    src: assetPath("/assets/clients/khopra-ridge-trek.webp"),
   },
   {
     name: "Ganesh Himal Trek",
-    src: "/assets/clients/ganesh-himal-trek-mark.webp",
+    src: assetPath("/assets/clients/ganesh-himal-trek-mark.webp"),
   },
 ] as const;
 
@@ -96,10 +98,10 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     measurementContext:
       "The dashboard capture displays 'this month' without an explicit calendar month, capture timestamp, or channel-breakdown filter visible inside the image. Thirty-nine is a reported enquiry count — not confirmed trek bookings or net revenue — and does not isolate SEO from seasonal demand or referrals.",
     evidenceNote: "Original unedited dashboard screenshot preserved.",
-    logo: "/assets/clients/nepal-intrepid-treks.webp",
+    logo: assetPath("/assets/clients/nepal-intrepid-treks.webp"),
     captures: [
       {
-        src: "/assets/case-studies/nepal-intrepid-enquiries.png",
+        src: assetPath("/assets/case-studies/nepal-intrepid-enquiries.png"),
         alt: "Original business enquiry dashboard screenshot for Nepal Intrepid Treks showing 39 customer inquiries",
         label: "Dashboard evidence · Nepal Intrepid Treks",
         caption:
@@ -132,10 +134,10 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     measurementContext:
       "As with the Nepal Intrepid Treks capture, the screenshot labels the window 'this month' without an explicit calendar month, capture date, or channel filter visible in the image. Enquiries measure inbound leads — not confirmed bookings — and seasonal travel demand affects volume.",
     evidenceNote: "Original unedited dashboard screenshot preserved.",
-    logo: "/assets/clients/heaven-himalaya.webp",
+    logo: assetPath("/assets/clients/heaven-himalaya.webp"),
     captures: [
       {
-        src: "/assets/case-studies/heaven-himalaya-enquiries.png",
+        src: assetPath("/assets/case-studies/heaven-himalaya-enquiries.png"),
         alt: "Original business enquiry dashboard screenshot for Heaven Himalaya showing 56 customer inquiries",
         label: "Dashboard evidence · Heaven Himalaya",
         caption:
@@ -174,7 +176,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       "GSC captures shown as directional context; matched-period verification pending.",
     captures: [
       {
-        src: "/assets/case-studies/ecommerce-gsc-before.png",
+        src: assetPath("/assets/case-studies/ecommerce-gsc-before.png"),
         alt: "Google Search Console before capture showing 1.59K clicks and 333K impressions",
         label: "Before · GSC context capture",
         caption:
@@ -183,7 +185,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         height: 540,
       },
       {
-        src: "/assets/case-studies/ecommerce-gsc-after.png",
+        src: assetPath("/assets/case-studies/ecommerce-gsc-after.png"),
         alt: "Google Search Console after capture showing 14.4K clicks and 2.32M impressions",
         label: "After · GSC context capture",
         caption:
@@ -366,10 +368,10 @@ export const VIDEO_TESTIMONIALS: VideoTestimonialItem[] = [
     location: "Lisbon, Portugal",
     duration: "0:36",
     initials: "DG",
-    poster: "/assets/testimonials/testimonial-from-portugal-poster.webp",
+    poster: assetPath("/assets/testimonials/testimonial-from-portugal-poster.webp"),
     posterWidth: 1024,
     posterHeight: 576,
-    videoSrc: "/assets/testimonials/testimonial-from-portugal.mp4",
+    videoSrc: assetPath("/assets/testimonials/testimonial-from-portugal.mp4"),
     summary:
       "Dipendra Gahatraj from Rankmais in Lisbon, Portugal shares his experience collaborating with Bishal Oli on SEO and client website design.",
   },
@@ -380,10 +382,10 @@ export const VIDEO_TESTIMONIALS: VideoTestimonialItem[] = [
     location: "International SaaS",
     duration: "0:35",
     initials: "SR",
-    poster: "/assets/testimonials/sandip-testimonial-poster.webp",
+    poster: assetPath("/assets/testimonials/sandip-testimonial-poster.webp"),
     posterWidth: 576,
     posterHeight: 1024,
-    videoSrc: "/assets/testimonials/sandip-testimonial.mp4",
+    videoSrc: assetPath("/assets/testimonials/sandip-testimonial.mp4"),
     summary:
       "Sandip Roy shares his video perspective on working with Bishal Oli across SEO strategy and AI search execution.",
   },

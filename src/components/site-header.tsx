@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import {
+  assetPath,
   siteConfig,
   IT_SERVICE_NAV,
   MARKETING_SERVICE_NAV,
@@ -60,7 +61,7 @@ export function SiteHeader() {
             aria-label="Grow Zari home"
           >
             <img
-              src="/assets/growzari-logo.png"
+              src={assetPath("/assets/growzari-logo.png")}
               alt="Grow Zari"
               width={1024}
               height={172}

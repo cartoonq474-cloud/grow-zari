@@ -65,12 +65,7 @@ const CONTACT_FAQS = [
   },
 ];
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; industry?: string }>;
-}) {
-  const params = await searchParams;
+export default function ContactPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
@@ -151,11 +146,7 @@ export default async function ContactPage({
             </div>
 
             <div className="lg:col-span-7">
-              <ProjectBriefForm
-                defaultService={params.service}
-                defaultIndustry={params.industry}
-                tone="dark"
-              />
+              <ProjectBriefForm tone="dark" />
             </div>
           </div>
         </div>

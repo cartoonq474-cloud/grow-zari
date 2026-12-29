@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/site-config";
+
 export interface InsightLink {
   label: string;
   href: string;
@@ -51,7 +53,7 @@ export const INSIGHTS: InsightArticle[] = [
       "SEO stalls without web engineering because technical crawlability, server-side HTML rendering, Core Web Vitals, canonical handling, and conversion UX live inside the codebase. When an SEO agency can only send PDF tickets to an outside developer, critical fixes sit untouched for months while content and link budgets leak equity.",
     primaryTargetPath: "/growth-stack",
     primaryTargetLabel: "the unified Grow Zari Growth Stack",
-    coverImage: "/assets/insights/seo-web-engineering.jpg",
+    coverImage: assetPath("/assets/insights/seo-web-engineering.jpg"),
     coverAlt:
       "Layered web engineering and technical search architecture visual in midnight navy and emerald",
     sections: [
@@ -133,7 +135,7 @@ export const INSIGHTS: InsightArticle[] = [
       "Trekking companies reduce marketplace commission dependence by combining fast, structured itinerary pages with semantic route clusters (covering season, difficulty, permits, and cost), verifiable local Google Business Profile credibility, and short real-trail videos that prove operational safety before a traveller submits an enquiry.",
     primaryTargetPath: "/industries/travel-and-trekking",
     primaryTargetLabel: "travel and trekking growth stack",
-    coverImage: "/assets/insights/trekking-direct-seo.jpg",
+    coverImage: assetPath("/assets/insights/trekking-direct-seo.jpg"),
     coverAlt:
       "Trekkers hiking a sunlit Himalayan mountain ridge trail in Nepal",
     sections: [
@@ -209,7 +211,7 @@ export const INSIGHTS: InsightArticle[] = [
       "HVAC and plumbing contractors capture more direct calls by separating high-margin services onto dedicated pages, keeping mobile phone numbers immediately clickable on sub-1.5-second pages, optimizing Google Business Profile categories and real reviews, and avoiding copy-paste city doorway pages.",
     primaryTargetPath: "/industries/hvac",
     primaryTargetLabel: "local HVAC growth stack",
-    coverImage: "/assets/insights/hvac-plumbing-local-seo.jpg",
+    coverImage: assetPath("/assets/insights/hvac-plumbing-local-seo.jpg"),
     coverAlt:
       "Home service technician inspecting a modern residential HVAC system at dusk",
     sections: [
@@ -285,7 +287,7 @@ export const INSIGHTS: InsightArticle[] = [
       "To measure organic growth honestly, track metrics in sequential order: crawl and index coverage, impressions, distinct queries, average position, click-through rate, analytics sessions, qualified enquiries, and finally confirmed sales or revenue. Never equate impressions with clicks, Search Console clicks with sessions, or enquiries with closed bookings.",
     primaryTargetPath: "/case-studies",
     primaryTargetLabel: "Grow Zari documented case studies",
-    coverImage: "/assets/insights/organic-revenue-measurement.jpg",
+    coverImage: assetPath("/assets/insights/organic-revenue-measurement.jpg"),
     coverAlt:
       "Abstract translucent emerald and cobalt growth curve representing organic search measurement",
     sections: [

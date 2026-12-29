@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, ArrowRight, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
@@ -54,6 +54,18 @@ export function ProjectBriefForm({
   const [message, setMessage] = useState("");
   const [companyCheck, setCompanyCheck] = useState("");
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qsService = params.get("service");
+    const qsIndustry = params.get("industry");
+    if (qsService && SERVICE_OPTIONS.some((o) => o.value === qsService)) {
+      setService(qsService);
+    }
+    if (qsIndustry && INDUSTRY_OPTIONS.some((o) => o.value === qsIndustry)) {
+      setIndustry(qsIndustry);
+    }
+  }, []);
+
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -71,6 +83,48 @@ export function ProjectBriefForm({
     e.preventDefault();
     setStatus("submitting");
     setFeedback("");
+
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      if (name.trim().length < 2) {
+        setStatus("error");
+        setFeedback("Please enter your name.");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setStatus("error");
+        setFeedback("Please enter a valid email address.");
+        return;
+      }
+      if (website.trim()) {
+        try {
+          const parsed = new URL(website.trim());
+          if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+            throw new Error("Invalid protocol");
+          }
+        } catch {
+          setStatus("error");
+          setFeedback("Please include https:// or http:// in the website URL.");
+          return;
+        }
+      }
+      if (message.trim().length < 10) {
+        setStatus("error");
+        setFeedback(
+          "Please share a short note about your project (at least 10 characters)."
+        );
+        return;
+      }
+      if (companyCheck && companyCheck.length > 0) {
+        setStatus("success");
+        setFeedback("Thank you. Your enquiry has been recorded.");
+        return;
+      }
+      setStatus("success");
+      setFeedback(
+        `Your brief passed validation in this static preview. To send it directly right now, click "Open in email app" or email ${siteConfig.contact.email}.`
+      );
+      return;
+    }
 
     try {
       const res = await fetch("/api/enquiry", {
